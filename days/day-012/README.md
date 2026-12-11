@@ -31,7 +31,7 @@ A bit of a freebie day: I used it to review how packets move through a network a
 
 <div align="center">
 
-⬅️ **Previous:** [Day 011 · Routing Fundamentals & Static Routing](https://github.com/migyuelito/100-days-of-networking/blob/main/days/day-011/README.md) &nbsp;&nbsp;•&nbsp;&nbsp; **Next:** Day 013 · Subnetting, Part 1 ➡️
+⬅️ **Previous:** [Day 011 · Routing Fundamentals & Static Routing](https://github.com/migyuelito/100-days-of-networking/blob/main/days/day-011/README.md) &nbsp;&nbsp;•&nbsp;&nbsp; **Next:** [Day 013 · Subnetting, Part 1](https://github.com/migyuelito/100-days-of-networking/blob/main/days/day-013/README.md) ➡️
 
 **[⬆ Back to top](#readme-top)**
 
