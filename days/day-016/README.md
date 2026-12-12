@@ -30,43 +30,53 @@ evidence/016-topology.drawio.png
 ## ✅ Lab Tasks
 
 > **Starting state:** In Lab 1, no device has any configuration, and the switches don't need any. Lab 2 uses the same topology, but its devices come already configured, with problems to find.
-- [ ] [**Part 1**]()
+- [ ] [**Part 1**]() - Configure IP Address and Netmasks
 - [ ] [**Task 1a**](#task-1--configure-all-devices) — Configure the correct IP address/subnet mask on each PC.
 - [ ] [**Task 1b**](#task-1--configure-all-devices) — Set the gateway address as the LAST USABLE address of the subnet.
 
-- [ ] [**Part 2**]()
+- [ ] [**Part 2**]() - Configure connections
 - [ ] [**Task 2a**](#task-1--configure-all-devices) — Make three connections between R1 and SW1.
 - [ ] [**Task 2b**](#task-1--configure-all-devices) — Configure one interface on R1 for each VLAN.
 - [ ] [**Task 2c**](#task-1--configure-all-devices) — Make sure the IP addresses are the gateway address you configured on the PCs.
 
-- [ ] [**Part 3**]()
+- [ ] [**Part 3**]() - Configure VLANs
 - [ ] [**Task 3a**](#task-1--configure-all-devices) — Configure SW1's interfaces in the proper VLANs. (Remember the interfaces that connect to R1!)
 - [ ] [**Task 3b**](#task-1--configure-all-devices) — Name the VLANs. (Engeering, HR, Sales)
 
-- [ ] [**Part 4**]()
+- [ ] [**Part 4**]() - Check work
 - [ ] [**Task 4a**](#task-1--configure-all-devices) — Ping between the PCs to check connectivity.
 - [ ] [**Task 4b**](#task-1--configure-all-devices) — Send a broadcast ping from a PC (ping the subnet broadcast address), and see which PCs devices receive the broadcast. (use Packet Tracer's 'Simulation Mode')
 
+## Part 1 - Configure IP Address and Netmasks
+### Task 1a
 
-2. 
-    
-    
+### Task 1b
 
-3. 
-    
-    
-     
 
-4. 
-    
 
-### Task 1
+## Part 2 - Configure Connections
+### Task 2a
 
-### Task 2
+### Task 2b
 
-### Task 3
+### Task 2c
 
-### Task 4
+
+
+
+## Part 3 - Configure VLANs
+### Task 3a
+
+### Task 3b
+
+
+
+
+## Part 4 - Check Work
+### Task 4a
+
+### Task 4b
+
 
 ## Tests
 
