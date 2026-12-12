@@ -11,7 +11,7 @@
 
 | 📅 Date | ⏱️ Time spent | 📚 Source | 🛠️ Work type |
 |---|---|---|---|
-| 2026-12-12 | N/A | Jeremy's IT Lab, Free CCNA<br>Day 16 (VLANs, Part 1)<br>Day 16 Lab (VLANs, Part 1)<br>▶️ [Playlist](https://www.youtube.com/playlist?list=PLxbwE86jKRgMpuZuLBivzlM8s2Dk5lXBQ) | Guided |
+| 2026-12-12 | 47 min | Jeremy's IT Lab, Free CCNA<br>Day 16 (VLANs, Part 1)<br>Day 16 Lab (VLANs, Part 1)<br>▶️ [Playlist](https://www.youtube.com/playlist?list=PLxbwE86jKRgMpuZuLBivzlM8s2Dk5lXBQ) | Guided |
 
 </div>
 
