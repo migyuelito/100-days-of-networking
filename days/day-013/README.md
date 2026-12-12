@@ -50,7 +50,7 @@ No lab for this day, just the subnetting lecture.
 
 <div align="center">
 
-⬅️ **Previous:** [Day 012 · The Life of a Packet](https://github.com/migyuelito/100-days-of-networking/blob/main/days/day-012/README.md) &nbsp;&nbsp;•&nbsp;&nbsp; **Next:** Day 014 · Subnetting, Part 2 ➡️
+⬅️ **Previous:** [Day 012 · The Life of a Packet](https://github.com/migyuelito/100-days-of-networking/blob/main/days/day-012/README.md) &nbsp;&nbsp;•&nbsp;&nbsp; **Next:** [Day 014 · Subnetting, Part 2](https://github.com/migyuelito/100-days-of-networking/blob/main/days/day-014/README.md) ➡️
 
 **[⬆ Back to top](#readme-top)**
 
