@@ -191,7 +191,7 @@ The lab was a true test of my knowledge when it came to configuring the interfac
 
 <div align="center">
 
-⬅️ **Previous:** [Day 014 · Subnetting, Part 2](https://github.com/migyuelito/100-days-of-networking/blob/main/days/day-014/README.md) &nbsp;&nbsp;•&nbsp;&nbsp; **Next:** Day 016 · VLANs, Part 1 ➡️
+⬅️ **Previous:** [Day 014 · Subnetting, Part 2](https://github.com/migyuelito/100-days-of-networking/blob/main/days/day-014/README.md) &nbsp;&nbsp;•&nbsp;&nbsp; **Next:** [Day 016 · VLANs, Part 1](https://github.com/migyuelito/100-days-of-networking/blob/main/days/day-016/README.md) ➡️
 
 **[⬆ Back to top](#readme-top)**
 

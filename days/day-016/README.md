@@ -1,174 +1,198 @@
-# Day 016 — VLANs part 1
+<div align="center">
+<a id="readme-top"></a>
 
-| Date | Time spent | Source | Work type |
+# 💻 Day 016 — VLANs, Part 1
+
+**Three VLANs on one switch, each with its own router interface**
+
+[![Day](https://img.shields.io/badge/Day-016_%2F_100-0D274D?style=for-the-badge)](https://github.com/migyuelito/100-days-of-networking)
+![Topic](https://img.shields.io/badge/Topic-VLANs-049FD9?style=for-the-badge)
+![Tasks](https://img.shields.io/badge/Tasks-9%2F9_Complete-2EA44F?style=for-the-badge)
+
+| 📅 Date | ⏱️ Time spent | 📚 Source | 🛠️ Work type |
 |---|---|---|---|
-| {{2026-12-12}} | 0 min | Jeremy's IT Lab, Free CCNA: Day 016 (VLANs part 1) and Day 16 Lab (VLANs part 1) — [playlist](https://www.youtube.com/playlist?list=PLxbwE86jKRgMpuZuLBivzlM8s2Dk5lXBQ) | **Guided** |
+| 2026-12-12 | N/A | Jeremy's IT Lab, Free CCNA<br>Day 16 (VLANs, Part 1)<br>Day 16 Lab (VLANs, Part 1)<br>▶️ [Playlist](https://www.youtube.com/playlist?list=PLxbwE86jKRgMpuZuLBivzlM8s2Dk5lXBQ) | Guided |
 
-**Goal:** Learn about how VLANs work
+</div>
 
-## What I did
+> 🎯 **Goal:** Learn how VLANs work.
 
-- [x] Guided: Followed the Day 16 lab instructions in Packet Tracer to assign subnets to the network.
+## 📋 What I Did
 
-## Topology
+- [x] **Guided:** Followed the Day 16 lab in Packet Tracer to address the PCs and R1, put SW1's ports into three VLANs, and test pings and broadcasts.
 
-evidence/016-topology.drawio.png
+## 🗺️ Topology
 
-Router 1
-| Interface | Address | Mask |
-|---|---|---|
-| G0/0 | 10.0.0.62 | 255.255.255.192 |
-| G0/1 | 10.0.0.126 | 255.255.255.192 |
-| G0/2 | 10.0.0.190 | 255.255.255.192 |
+<p align="center">
+  <img src="evidence/016-topology.drawio.png" alt="Day 016 topology: SW1 with PC1 and PC2 (VLAN10, Engineering, 10.0.0.0/26) on F3/1 and F4/1, PC3 and PC4 (VLAN20, HR, 10.0.0.64/26) on F5/1 and F6/1, and PC5 and PC6 (VLAN30, Sales, 10.0.0.128/26) on F7/1 and F8/1. R1 connects to SW1 with three links: G0/0 to G0/1, G0/1 to G1/1, and G0/2 to G2/1.">
+</p>
+
+**R1**, one interface per VLAN:
+
+| Interface | Address | Mask | SW1 port | VLAN |
+|:--|:--|:--|:--|:--|
+| G0/0 | 10.0.0.62 | 255.255.255.192 | G0/1 | 10 · Engineering |
+| G0/1 | 10.0.0.126 | 255.255.255.192 | G1/1 | 20 · HR |
+| G0/2 | 10.0.0.190 | 255.255.255.192 | G2/1 | 30 · Sales |
+
+**Hosts**
+
+| Host | Address | Default gateway | SW1 port | VLAN |
+|:--|:--|:--|:--|:--|
+| PC1 | 10.0.0.1 | 10.0.0.62 | F3/1 | 10 · Engineering |
+| PC2 | 10.0.0.2 | 10.0.0.62 | F4/1 | 10 · Engineering |
+| PC3 | 10.0.0.65 | 10.0.0.126 | F5/1 | 20 · HR |
+| PC4 | 10.0.0.66 | 10.0.0.126 | F6/1 | 20 · HR |
+| PC5 | 10.0.0.129 | 10.0.0.190 | F7/1 | 30 · Sales |
+| PC6 | 10.0.0.130 | 10.0.0.190 | F8/1 | 30 · Sales |
+
+Every subnet is a /26 (255.255.255.192), and each gateway is its subnet's last usable address.
 
 ## ✅ Lab Tasks
 
-> **Starting state:** In Lab 1, no device has any configuration, and the switches don't need any. Lab 2 uses the same topology, but its devices come already configured, with problems to find.
-- [x] [**Part 1**]() - Configure IP Address and Netmasks
-- [x] [**Task 1a**](#task-1--configure-all-devices) — Configure the correct IP address/subnet mask on each PC.
-- [x] [**Task 1b**](#task-1--configure-all-devices) — Set the gateway address as the LAST USABLE address of the subnet.
+- [x] [**Part 1**](#-part-1--ip-addresses-and-netmasks) — Configure IP addresses and netmasks
+  - [x] Configure the correct IP address/subnet mask on each PC
+  - [x] Set the gateway address as the LAST USABLE address of the subnet
+- [x] [**Part 2**](#-part-2--connections) — Configure connections
+  - [x] Make three connections between R1 and SW1
+  - [x] Configure one interface on R1 for each VLAN
+  - [x] Make sure the IP addresses are the gateway address you configured on the PCs
+- [x] [**Part 3**](#-part-3--vlans) — Configure VLANs
+  - [x] Configure SW1's interfaces in the proper VLANs (remember the interfaces that connect to R1!)
+  - [x] Name the VLANs (Engineering, HR, Sales)
+- [x] [**Part 4**](#-part-4--check-work) — Check work
+  - [x] Ping between the PCs to check connectivity
+  - [x] Send a broadcast ping from a PC (ping the subnet broadcast address), and see which PCs receive the broadcast (use Packet Tracer's Simulation mode)
 
-- [ ] [**Part 2**]() - Configure connections
-- [x] [**Task 2a**](#task-1--configure-all-devices) — Make three connections between R1 and SW1.
-- [ ] [**Task 2b**](#task-1--configure-all-devices) — Configure one interface on R1 for each VLAN.
-- [ ] [**Task 2c**](#task-1--configure-all-devices) — Make sure the IP addresses are the gateway address you configured on the PCs.
+## 🧮 Part 1 — IP Addresses and Netmasks
 
-- [ ] [**Part 3**]() - Configure VLANs
-- [ ] [**Task 3a**](#task-1--configure-all-devices) — Configure SW1's interfaces in the proper VLANs. (Remember the interfaces that connect to R1!)
-- [ ] [**Task 3b**](#task-1--configure-all-devices) — Name the VLANs. (Engeering, HR, Sales)
+💡 **My solution:** Split 10.0.0.0 into three /26 subnets, one per VLAN, and gave each PC an address, mask, and gateway (the last usable address) from the Hosts table above.
 
-- [ ] [**Part 4**]() - Check work
-- [ ] [**Task 4a**](#task-1--configure-all-devices) — Ping between the PCs to check connectivity.
-- [ ] [**Task 4b**](#task-1--configure-all-devices) — Send a broadcast ping from a PC (ping the subnet broadcast address), and see which PCs devices receive the broadcast. (use Packet Tracer's 'Simulation Mode')
+## 🔌 Part 2 — Connections
 
-## Part 1 - Configure IP Address and Netmasks
-### Task 1a
-| Host | Address | Mask | Default Gateway | VLAN |
-|---|---|---|
-| PC1 | 10.0.0.1 | 255.255.255.192 | 10.0.0.62| VLAN10 |
-| PC2 | 10.0.0.2 | 255.255.255.192 | 10.0.0.62 | VLAN10 |
-| PC3 | 10.0.0.65 | 255.255.255.192 | 10.0.0.126 | VLAN20 |
-| PC4 | 10.0.0.66 | 255.255.255.192 | 10.0.0.126 | VLAN20 |
-| PC5 | 10.0.0.129 | 255.255.255.192 | 10.0.0.190 | VLAN30 |
-| PC6 | 10.0.0.130 | 255.255.255.192 | 10.0.0.190 | VLAN30 |
-### Task 1b
-| Host | Default Gateway | Subnet |
-|---|---|---|
-| PC1 | 10.0.0.62| 10.0.0.0/26 |
-| PC2 | 10.0.0.62 | 10.0.0.0/26 |
-| PC3 | 10.0.0.126 | 10.0.0.64/26 |
-| PC4 | 10.0.0.126 | 10.0.0.64/26 |
-| PC5 | 10.0.0.190 | 10.0.0.128/26 |
-| PC6 | 10.0.0.190 | 10.0.0.128/26 |
+💡 **My solution:** Three cables between R1 and SW1, one per VLAN, then each R1 interface got the gateway address of its VLAN.
 
-## Part 2 - Configure Connections
-### Task 2a
+<p align="center">
+  <img src="evidence/R1_to_SW1_links.drawio.png" alt="R1 to SW1 links: R1 G0/0 to SW1 G0/1, R1 G0/1 to SW1 G1/1, R1 G0/2 to SW1 G2/1.">
+</p>
 
-evidence/016-topology.drawio.png
-
-### Task 2b
-
-Router 1
 ```
-R1>en
-R1#conf t
-Enter configuration commands, one per line.  End with CNTL/Z.
-R1(config)#int g0/0
-R1(config-if)#ip add 10.0.0.62 255.255.255.192
-R1(config-if)#no shutdown
-
-R1(config-if)#int g0/1
-R1(config-if)#ip add 10.0.0.126 255.255.255.192
-R1(config-if)#no shut
-
-R1(config-if)#int g0/2
-R1(config-if)#ip add 10.0.0.190 255.255.255.192
-R1(config-if)#no shut
+R1> en
+R1# conf t
+R1(config)# int g0/0
+R1(config-if)# ip add 10.0.0.62 255.255.255.192
+R1(config-if)# no shutdown
+R1(config-if)# int g0/1
+R1(config-if)# ip add 10.0.0.126 255.255.255.192
+R1(config-if)# no shut
+R1(config-if)# int g0/2
+R1(config-if)# ip add 10.0.0.190 255.255.255.192
+R1(config-if)# no shut
 ```
 
-### Task 2c
+## 🔖 Part 3 — VLANs
 
+💡 **My solution:** Each VLAN gets its PC ports plus the SW1 port that leads to its R1 interface. Then each VLAN gets its name.
 
-
-
-## Part 3 - Configure VLANs
-### Task 3a
-
-SW1
 ```
-SW1>en
-SW1#conf t
-Enter configuration commands, one per line.  End with CNTL/Z.
-SW1(config)#int g0/1
-SW1(config-if)#switchport access vlan 10
-% Access VLAN does not exist. Creating vlan 10
-SW1(config-if)#int range F3/1, F4/1
-SW1(config-if-range)#switchport access vlan 10
+SW1> en
+SW1# conf t
+SW1(config)# int g0/1
+SW1(config-if)# switchport access vlan 10
+% Access VLAN does not exist. Creating vlan 10       ← assigning a port creates the VLAN
+SW1(config-if)# int range f3/1, f4/1
+SW1(config-if-range)# switchport access vlan 10
 
-SW1(config-if-range)#int g1/1
-SW1(config-if)#switchport access vlan 20
+SW1(config-if-range)# int g1/1
+SW1(config-if)# switchport access vlan 20
 % Access VLAN does not exist. Creating vlan 20
-SW1(config-if)#int range F5/1, F6/1
-SW1(config-if-range)#switchport access vlan 20
+SW1(config-if)# int range f5/1, f6/1
+SW1(config-if-range)# switchport access vlan 20
 
-SW1(config-if-range)#int g2/1
-SW1(config-if)#switchport access vlan 30
+SW1(config-if-range)# int g2/1
+SW1(config-if)# switchport access vlan 30
 % Access VLAN does not exist. Creating vlan 30
-SW1(config-if)#int range F7/1, F8/1
-SW1(config-if-range)#switchport access vlan 30
-```
-### Task 3b
+SW1(config-if)# int range f7/1, f8/1
+SW1(config-if-range)# switchport access vlan 30
 
-SW1
-```
-SW1(config)#vlan 10
-SW1(config-vlan)#name Engineering
-
-SW1(config)#vlan 20
-SW1(config-vlan)#name HR
-
-SW1(config)#vlan 30
-SW1(config-vlan)#name Sales
+SW1(config)# vlan 10
+SW1(config-vlan)# name Engineering
+SW1(config)# vlan 20
+SW1(config-vlan)# name HR
+SW1(config)# vlan 30
+SW1(config-vlan)# name Sales
 ```
 
+## ✅ Part 4 — Check Work
 
+### Pings between VLANs
 
-## Part 4 - Check Work
-### Task 4a
+PC1 reached every PC in the other two VLANs, through R1. Every reply shows **TTL=127**, one router hop.
 
-evidence/ping_tests.png
+<p align="center">
+  <img src="evidence/ping_tests.png" width="560" alt="PC1's Command Prompt: pings to 10.0.0.130, 10.0.0.65, 10.0.0.129, and 10.0.0.66 each get 3 of 4 replies with TTL=127.">
+</p>
 
-### Task 4b
+### Broadcast pings
 
-> VLAN 10 Broadcast Ping
+A ping to each subnet's broadcast address in Simulation mode. Each broadcast reaches only its own VLAN: the other PC there, and R1's interface for that VLAN. The other VLANs never see it.
 
-evidence/VLAN10_broadcast.gif
+| VLAN 10 · Engineering | VLAN 20 · HR | VLAN 30 · Sales |
+|:--:|:--:|:--:|
+| ![VLAN 10 broadcast](evidence/VLAN10_broadcast.gif) | ![VLAN 20 broadcast](evidence/VLAN20_broadcast.gif) | ![VLAN 30 broadcast](evidence/VLAN30_broadcast.gif) |
 
-> VLAN 20 Broadcast Ping
+## 🧪 Tests
 
-evidence/VLAN20_broadcast.gif
+| Test | Expected | Actual | Evidence |
+|:--|:--|:--|:--|
+| T1 · PC1 pings PC3–PC6 | Replies through R1 | ✅ 3 of 4 each, TTL=127 | [01](evidence/ping_tests.png) |
+| T2 · VLAN 10 broadcast | Stays in VLAN 10 | ✅ PC2 and R1 G0/0 only | [02](evidence/VLAN10_broadcast.gif) |
+| T3 · VLAN 20 broadcast | Stays in VLAN 20 | ✅ PC4 and R1 G0/1 only | [03](evidence/VLAN20_broadcast.gif) |
+| T4 · VLAN 30 broadcast | Stays in VLAN 30 | ✅ PC6 and R1 G0/2 only | [04](evidence/VLAN30_broadcast.gif) |
 
-> VLAN 30 Broadcast Ping
+## 📁 Evidence
 
-evidence/VLAN30_broadcast.gif
+| # | File | What it shows |
+|:--:|:--|:--|
+| 01 | [ping_tests.png](evidence/ping_tests.png) | PC1 pinging the PCs in VLANs 20 and 30 |
+| 02 | [VLAN10_broadcast.gif](evidence/VLAN10_broadcast.gif) | A broadcast ping in VLAN 10 |
+| 03 | [VLAN20_broadcast.gif](evidence/VLAN20_broadcast.gif) | A broadcast ping in VLAN 20 |
+| 04 | [VLAN30_broadcast.gif](evidence/VLAN30_broadcast.gif) | A broadcast ping in VLAN 30 |
+| 05 | [R1_to_SW1_links.drawio.png](evidence/R1_to_SW1_links.drawio.png) | Which R1 port connects to which SW1 port |
 
-## Tests
+## 🧠 Key Takeaways
 
+- **A VLAN is its own broadcast domain:** one switch, three separate LANs. A broadcast never crosses into another VLAN.
+- **Traffic between VLANs needs a router:** PC1's pings to the other VLANs went through R1, which is why the replies show TTL=127.
+- **The router's link counts as a VLAN member too:** each SW1 port facing R1 went into the same VLAN as the PCs that use that gateway.
+- **`switchport access vlan` creates a missing VLAN on its own;** naming it is a separate step in VLAN config mode.
+- **One router port per VLAN doesn't scale:** three VLANs already used three cables between R1 and SW1.
 
-### Issues Found:
-Within the screenshot when I pinged to PC3 I checked the simulation for the package traveling through the network. I came to find that I failed to set PC3's IP address and Subnet Mask. Also when trying to ping PC4 I miss typed it out and ping to 192.168.5.255, correcting the IP address of the ping was able to succeed the ping.
+## 📚 Command Cheat Sheet
 
-## Evidence
+| Command | Where | What it does |
+|:--|:--|:--|
+| `interface range f3/1, f4/1` | Global config | Configure several interfaces at once |
+| `switchport access vlan <id>` | Interface config | Put an access port in a VLAN, creating it if needed |
+| `vlan <id>` | Global config | Enter VLAN config mode |
+| `name <name>` | VLAN config | Name the VLAN |
+| `ip address <ip> <mask>` | Interface config | Set the router interface's address |
+| `no shutdown` | Interface config | Enable the interface |
 
+<sub>The CLI output uses the short forms: `en`, `conf t`, `int`, `int range`, `ip add`, and `no shut`.</sub>
 
-## Key Takeaways
+## 📝 Synopsis
 
-## Command Cheat Sheet
+***Day 16 of Jeremy's IT Lab labs.***
 
-## Synopsis
+First VLAN lab: three departments on one switch, kept apart by VLANs and joined through R1.
 
-Day 15 of Jeremy's IT Lab labs.
+---
 
-The lab was a true test to my knowledge when it came to configuring the interfaces after a bit of a break. Jeremy's demonstration did a bit more with IP address conservation, but I like to think to have room for expansion, but his method was better in terms of general knowledge of subnet configuration.
+<div align="center">
 
-**Next:** Day 016 · VLANS, Part 2 · **Previous:** Day 014 · Subnetting, Part 2
+⬅️ **Previous:** [Day 015 · Subnetting, Part 3 (VLSM)](https://github.com/migyuelito/100-days-of-networking/blob/main/days/day-015/README.md) &nbsp;&nbsp;•&nbsp;&nbsp; **Next:** Day 017 · VLANs, Part 2 ➡️
+
+**[⬆ Back to top](#readme-top)**
+
+</div>
