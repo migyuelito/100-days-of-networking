@@ -27,27 +27,6 @@
   <img src="evidence/016-topology.drawio.png" alt="Day 016 topology: SW1 with PC1 and PC2 (VLAN10, Engineering, 10.0.0.0/26) on F3/1 and F4/1, PC3 and PC4 (VLAN20, HR, 10.0.0.64/26) on F5/1 and F6/1, and PC5 and PC6 (VLAN30, Sales, 10.0.0.128/26) on F7/1 and F8/1. R1 connects to SW1 with three links: G0/0 to G0/1, G0/1 to G1/1, and G0/2 to G2/1.">
 </p>
 
-**R1**, one interface per VLAN:
-
-| Interface | Address | Mask | SW1 port | VLAN |
-|:--|:--|:--|:--|:--|
-| G0/0 | 10.0.0.62 | 255.255.255.192 | G0/1 | 10 · Engineering |
-| G0/1 | 10.0.0.126 | 255.255.255.192 | G1/1 | 20 · HR |
-| G0/2 | 10.0.0.190 | 255.255.255.192 | G2/1 | 30 · Sales |
-
-**Hosts**
-
-| Host | Address | Default gateway | SW1 port | VLAN |
-|:--|:--|:--|:--|:--|
-| PC1 | 10.0.0.1 | 10.0.0.62 | F3/1 | 10 · Engineering |
-| PC2 | 10.0.0.2 | 10.0.0.62 | F4/1 | 10 · Engineering |
-| PC3 | 10.0.0.65 | 10.0.0.126 | F5/1 | 20 · HR |
-| PC4 | 10.0.0.66 | 10.0.0.126 | F6/1 | 20 · HR |
-| PC5 | 10.0.0.129 | 10.0.0.190 | F7/1 | 30 · Sales |
-| PC6 | 10.0.0.130 | 10.0.0.190 | F8/1 | 30 · Sales |
-
-Every subnet is a /26 (255.255.255.192), and each gateway is its subnet's last usable address.
-
 ## ✅ Lab Tasks
 
 - [x] [**Part 1**](#-part-1--ip-addresses-and-netmasks) — Configure IP addresses and netmasks
@@ -67,6 +46,19 @@ Every subnet is a /26 (255.255.255.192), and each gateway is its subnet's last u
 ## 🧮 Part 1 — IP Addresses and Netmasks
 
 💡 **My solution:** Split 10.0.0.0 into three /26 subnets, one per VLAN, and gave each PC an address, mask, and gateway (the last usable address) from the Hosts table above.
+
+**Hosts**
+
+| Host | Address | Default gateway | SW1 port | VLAN |
+|:--|:--|:--|:--|:--|
+| PC1 | 10.0.0.1 | 10.0.0.62 | F3/1 | 10 · Engineering |
+| PC2 | 10.0.0.2 | 10.0.0.62 | F4/1 | 10 · Engineering |
+| PC3 | 10.0.0.65 | 10.0.0.126 | F5/1 | 20 · HR |
+| PC4 | 10.0.0.66 | 10.0.0.126 | F6/1 | 20 · HR |
+| PC5 | 10.0.0.129 | 10.0.0.190 | F7/1 | 30 · Sales |
+| PC6 | 10.0.0.130 | 10.0.0.190 | F8/1 | 30 · Sales |
+
+Every subnet is a /26 (255.255.255.192), and each gateway is its subnet's last usable address.
 
 ## 🔌 Part 2 — Connections
 
@@ -89,6 +81,14 @@ R1(config-if)# int g0/2
 R1(config-if)# ip add 10.0.0.190 255.255.255.192
 R1(config-if)# no shut
 ```
+
+**R1**, one interface per VLAN:
+
+| Interface | Address | Mask | SW1 port | VLAN |
+|:--|:--|:--|:--|:--|
+| G0/0 | 10.0.0.62 | 255.255.255.192 | G0/1 | 10 · Engineering |
+| G0/1 | 10.0.0.126 | 255.255.255.192 | G1/1 | 20 · HR |
+| G0/2 | 10.0.0.190 | 255.255.255.192 | G2/1 | 30 · Sales |
 
 ## 🔖 Part 3 — VLANs
 
