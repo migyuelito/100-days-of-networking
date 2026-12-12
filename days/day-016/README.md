@@ -121,7 +121,14 @@ SW1(config-if-range)#switchport access vlan 30
 
 SW1
 ```
+SW1(config)#vlan 10
+SW1(config-vlan)#name Engineering
 
+SW1(config)#vlan 20
+SW1(config-vlan)#name HR
+
+SW1(config)#vlan 30
+SW1(config-vlan)#name Sales
 ```
 
 
@@ -129,8 +136,21 @@ SW1
 ## Part 4 - Check Work
 ### Task 4a
 
+evidence/ping_tests.png
+
 ### Task 4b
 
+> VLAN 10 Broadcast Ping
+
+evidence/VLAN10_broadcast.gif
+
+> VLAN 20 Broadcast Ping
+
+evidence/VLAN20_broadcast.gif
+
+> VLAN 30 Broadcast Ping
+
+evidence/VLAN30_broadcast.gif
 
 ## Tests
 
