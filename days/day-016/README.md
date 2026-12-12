@@ -45,7 +45,7 @@
 
 ## 🧮 Part 1 — IP Addresses and Netmasks
 
-💡 **My solution:** Split 10.0.0.0 into three /26 subnets, one per VLAN, and gave each PC an address, mask, and gateway (the last usable address) from the Hosts table above.
+💡 **My solution:** Split 10.0.0.0 into three /26 subnets, one per VLAN, and gave each PC an address, mask, and gateway (the last usable address).
 
 **Hosts**
 
@@ -68,6 +68,7 @@ Every subnet is a /26 (255.255.255.192), and each gateway is its subnet's last u
   <img src="evidence/R1_to_SW1_links.drawio.png" alt="R1 to SW1 links: R1 G0/0 to SW1 G0/1, R1 G0/1 to SW1 G1/1, R1 G0/2 to SW1 G2/1.">
 </p>
 
+> 💻 **R1 CLI Interface Configuration**
 ```
 R1> en
 R1# conf t
@@ -94,6 +95,7 @@ R1(config-if)# no shut
 
 💡 **My solution:** Each VLAN gets its PC ports plus the SW1 port that leads to its R1 interface. Then each VLAN gets its name.
 
+> 💻 **SW1 CLI Interface Configuration**
 ```
 SW1> en
 SW1# conf t
@@ -114,7 +116,11 @@ SW1(config-if)# switchport access vlan 30
 % Access VLAN does not exist. Creating vlan 30
 SW1(config-if)# int range f7/1, f8/1
 SW1(config-if-range)# switchport access vlan 30
+```
 
+> 💻 **SW1 CLI VLAN Configuration**
+
+```
 SW1(config)# vlan 10
 SW1(config-vlan)# name Engineering
 SW1(config)# vlan 20
@@ -143,12 +149,15 @@ A ping to each subnet's broadcast address in Simulation mode. Each broadcast rea
 
 ## 🧪 Tests
 
+> 🛜 Packet Tracer Tests
+
 | Test | Expected | Actual | Evidence |
 |:--|:--|:--|:--|
 | T1 · PC1 pings PC3–PC6 | Replies through R1 | ✅ 3 of 4 each, TTL=127 | [01](evidence/ping_tests.png) |
 | T2 · VLAN 10 broadcast | Stays in VLAN 10 | ✅ PC2 and R1 G0/0 only | [02](evidence/VLAN10_broadcast.gif) |
 | T3 · VLAN 20 broadcast | Stays in VLAN 20 | ✅ PC4 and R1 G0/1 only | [03](evidence/VLAN20_broadcast.gif) |
 | T4 · VLAN 30 broadcast | Stays in VLAN 30 | ✅ PC6 and R1 G0/2 only | [04](evidence/VLAN30_broadcast.gif) |
+
 
 ## 📁 Evidence
 
@@ -159,6 +168,13 @@ A ping to each subnet's broadcast address in Simulation mode. Each broadcast rea
 | 03 | [VLAN20_broadcast.gif](evidence/VLAN20_broadcast.gif) | A broadcast ping in VLAN 20 |
 | 04 | [VLAN30_broadcast.gif](evidence/VLAN30_broadcast.gif) | A broadcast ping in VLAN 30 |
 | 05 | [R1_to_SW1_links.drawio.png](evidence/R1_to_SW1_links.drawio.png) | Which R1 port connects to which SW1 port |
+
+📝 **Documentation**
+
+| # | File | What it shows |
+|:--:|:--|:--|
+| 01 | [R1-running-config.txt](evidence/R1_running_config.txt) | R1's running config after the lab |
+| 02 | [SW1-running-config.txt](evidence/SW1_running_config.txt) | SW1's running config after the lab |
 
 ## 🧠 Key Takeaways
 
