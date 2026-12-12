@@ -126,12 +126,18 @@ R2(config)# ip route 192.168.5.0 255.255.255.128 192.168.5.245
 R2(config)# ip route 192.168.5.128 255.255.255.192 192.168.5.245
 ```
 
+📄 **Evidence:** running configs for [R1](evidence/R1-running-config.txt) and [R2](evidence/R2-running-config.txt)
+
 ## 🧪 Tests
 
 | Test | Expected | Actual | Evidence |
 |:--|:--|:--|:--|
 | T1 · PC1 pings PC3 | Replies | ❌ PC3 had no address | [01](evidence/failed-ping.png) |
-| T2 · PC1 pings PC4 | Replies | ✅ after fixing a typo | — |
+| T2 · PC1 pings PC2 | Replies through R1 | ✅ 3 of 4, TTL=127 | [02](evidence/ping-tests.png) |
+| T3 · PC1 pings PC3, fixed | Replies through R1 and R2 | ✅ 3 of 4, TTL=126 | [02](evidence/ping-tests.png) |
+| T4 · PC1 pings 192.168.5.255 (typo) | No reply | ❌ R1: Destination host unreachable | [02](evidence/ping-tests.png) |
+| T5 · PC1 pings PC4 | Replies through R1 and R2 | ✅ 3 of 4, TTL=126 | [02](evidence/ping-tests.png) |
+| T6 · Routes saved | 2 on each router | ✅ In both running configs | [03](evidence/R1-running-config.txt) · [04](evidence/R2-running-config.txt) |
 
 **Issues found:** The simulation showed that I never set PC3's IP address and subnet mask. When pinging PC4 I mistyped the address as 192.168.5.255; correcting it made the ping succeed.
 
@@ -139,17 +145,27 @@ R2(config)# ip route 192.168.5.128 255.255.255.192 192.168.5.245
   <img src="evidence/failed-ping.png" width="640" alt="Packet Tracer simulation: PC1's ICMP reaches R2, R2 sends ARP requests through SW3 to PC3 repeatedly, and PC3's config shows empty IPv4 address and subnet mask fields.">
 </p>
 
+After the fixes, PC1 reached every PC. The replies show how many routers each one crossed: TTL=127 from PC2 (R1 only) and TTL=126 from PC3 and PC4 (R2, then R1).
+
+<p align="center">
+  <img src="evidence/ping-tests.png" width="520" alt="PC1's Command Prompt: ping 192.168.5.1 gets 3 of 4 replies with TTL=127; two pings to 192.168.5.193 time out, then a third gets 3 of 4 with TTL=126; ping 192.168.5.255 gets Destination host unreachable from 192.168.5.190; ping 192.168.5.225 gets 3 of 4 with TTL=126.">
+</p>
+
 ## 📁 Evidence
 
 | # | File | What it shows |
 |:--:|:--|:--|
 | 01 | [failed-ping.png](evidence/failed-ping.png) | The failed ping to PC3, and PC3's empty IP settings |
+| 02 | [ping-tests.png](evidence/ping-tests.png) | PC1 pinging PC2, PC3, the typo, and PC4 |
+| 03 | [R1-running-config.txt](evidence/R1-running-config.txt) | R1's running config: addresses and both static routes |
+| 04 | [R2-running-config.txt](evidence/R2-running-config.txt) | R2's running config: addresses and both static routes |
 
 ## 🧠 Key Takeaways
 
 - **VLSM: biggest subnet first.** Allocating in size order keeps every subnet on its own block boundary with no overlaps.
 - **A route points at a network, not a host:** the address in `ip route` must have all host bits set to 0, or IOS says `Inconsistent address and mask`.
-- **192.168.5.255 is the /24 broadcast,** not anyone's address. Every host here lives in a smaller subnet.
+- **192.168.5.255 isn't in any of these subnets:** .248–.255 is unused space, so R1 had no route for it and answered `Destination host unreachable`.
+- **TTL counts the routers:** 127 means one router hop, 126 means two.
 - **A ping that dies at ARP points at the last hop:** R2 could route to PC3's subnet but got no ARP reply, so the problem was PC3 itself.
 
 ## 📚 Command Cheat Sheet
