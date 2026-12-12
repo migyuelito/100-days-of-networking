@@ -149,7 +149,7 @@ A ping to each subnet's broadcast address in Simulation mode. Each broadcast rea
 
 ## 🧪 Tests
 
-> 🛜 Packet Tracer Tests
+🛜 **Packet Tracer Tests**
 
 | Test | Expected | Actual | Evidence |
 |:--|:--|:--|:--|
@@ -168,6 +168,7 @@ A ping to each subnet's broadcast address in Simulation mode. Each broadcast rea
 | 03 | [VLAN20_broadcast.gif](evidence/VLAN20_broadcast.gif) | A broadcast ping in VLAN 20 |
 | 04 | [VLAN30_broadcast.gif](evidence/VLAN30_broadcast.gif) | A broadcast ping in VLAN 30 |
 | 05 | [R1_to_SW1_links.drawio.png](evidence/R1_to_SW1_links.drawio.png) | Which R1 port connects to which SW1 port |
+
 
 📝 **Documentation**
 
