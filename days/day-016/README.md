@@ -14,28 +14,22 @@
 
 evidence/016-topology.drawio.png
 
-| Host | Address | Mask | Default Gateway | Subnet |
+Router 1
+| Interface | Address | Mask |
 |---|---|---|
-| PC1 | 192.168.5.129 | 255.255.255.192 | 192.168.5.190 | Subnet 2 |
-| PC2 | 192.168.5.1 | 255.255.255.128 | 192.168.5.126 | Subnet 1 |
-| PC3 | 192.168.5.193 | 255.255.255.224 | 192.168.5.222 | Subnet 3 |
-| PC4 | 192.168.5.225 | 255.255.255.240 | 192.168.5.238 | Subnet 4 |
-
-| Router | P2P Address | Mask |
-|---|---|---|
-| R1 | 192.168.5.245 | 255.255.255.252 |
-| R2 | 192.168.5.246 | 255.255.255.252 |
-
+| G0/0 | 10.0.0.62 | 255.255.255.192 |
+| G0/1 | 10.0.0.126 | 255.255.255.192 |
+| G0/2 | 10.0.0.190 | 255.255.255.192 |
 
 ## ✅ Lab Tasks
 
 > **Starting state:** In Lab 1, no device has any configuration, and the switches don't need any. Lab 2 uses the same topology, but its devices come already configured, with problems to find.
-- [ ] [**Part 1**]() - Configure IP Address and Netmasks
-- [ ] [**Task 1a**](#task-1--configure-all-devices) — Configure the correct IP address/subnet mask on each PC.
-- [ ] [**Task 1b**](#task-1--configure-all-devices) — Set the gateway address as the LAST USABLE address of the subnet.
+- [x] [**Part 1**]() - Configure IP Address and Netmasks
+- [x] [**Task 1a**](#task-1--configure-all-devices) — Configure the correct IP address/subnet mask on each PC.
+- [x] [**Task 1b**](#task-1--configure-all-devices) — Set the gateway address as the LAST USABLE address of the subnet.
 
 - [ ] [**Part 2**]() - Configure connections
-- [ ] [**Task 2a**](#task-1--configure-all-devices) — Make three connections between R1 and SW1.
+- [x] [**Task 2a**](#task-1--configure-all-devices) — Make three connections between R1 and SW1.
 - [ ] [**Task 2b**](#task-1--configure-all-devices) — Configure one interface on R1 for each VLAN.
 - [ ] [**Task 2c**](#task-1--configure-all-devices) — Make sure the IP addresses are the gateway address you configured on the PCs.
 
@@ -49,15 +43,48 @@ evidence/016-topology.drawio.png
 
 ## Part 1 - Configure IP Address and Netmasks
 ### Task 1a
-
+| Host | Address | Mask | Default Gateway | VLAN |
+|---|---|---|
+| PC1 | 10.0.0.1 | 255.255.255.192 | 10.0.0.62| VLAN10 |
+| PC2 | 10.0.0.2 | 255.255.255.192 | 10.0.0.62 | VLAN10 |
+| PC3 | 10.0.0.65 | 255.255.255.192 | 10.0.0.126 | VLAN20 |
+| PC4 | 10.0.0.66 | 255.255.255.192 | 10.0.0.126 | VLAN20 |
+| PC5 | 10.0.0.129 | 255.255.255.192 | 10.0.0.190 | VLAN30 |
+| PC6 | 10.0.0.130 | 255.255.255.192 | 10.0.0.190 | VLAN30 |
 ### Task 1b
-
-
+| Host | Default Gateway | Subnet |
+|---|---|---|
+| PC1 | 10.0.0.62| 10.0.0.0/26 |
+| PC2 | 10.0.0.62 | 10.0.0.0/26 |
+| PC3 | 10.0.0.126 | 10.0.0.64/26 |
+| PC4 | 10.0.0.126 | 10.0.0.64/26 |
+| PC5 | 10.0.0.190 | 10.0.0.128/26 |
+| PC6 | 10.0.0.190 | 10.0.0.128/26 |
 
 ## Part 2 - Configure Connections
 ### Task 2a
 
+evidence/016-topology.drawio.png
+
 ### Task 2b
+
+Router 1
+```
+R1>en
+R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#int g0/0
+R1(config-if)#ip add 10.0.0.62 255.255.255.192
+R1(config-if)#no shutdown
+
+R1(config-if)#int g0/1
+R1(config-if)#ip add 10.0.0.126 255.255.255.192
+R1(config-if)#no shut
+
+R1(config-if)#int g0/2
+R1(config-if)#ip add 10.0.0.190 255.255.255.192
+R1(config-if)#no shut
+```
 
 ### Task 2c
 
@@ -67,8 +94,35 @@ evidence/016-topology.drawio.png
 ## Part 3 - Configure VLANs
 ### Task 3a
 
+SW1
+```
+SW1>en
+SW1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+SW1(config)#int g0/1
+SW1(config-if)#switchport access vlan 10
+% Access VLAN does not exist. Creating vlan 10
+SW1(config-if)#int range F3/1, F4/1
+SW1(config-if-range)#switchport access vlan 10
+
+SW1(config-if-range)#int g1/1
+SW1(config-if)#switchport access vlan 20
+% Access VLAN does not exist. Creating vlan 20
+SW1(config-if)#int range F5/1, F6/1
+SW1(config-if-range)#switchport access vlan 20
+
+SW1(config-if-range)#int g2/1
+SW1(config-if)#switchport access vlan 30
+% Access VLAN does not exist. Creating vlan 30
+SW1(config-if)#int range F7/1, F8/1
+SW1(config-if-range)#switchport access vlan 30
+```
 ### Task 3b
 
+SW1
+```
+
+```
 
 
 
