@@ -1,45 +1,67 @@
-# Day 016 — VLANs part 1
+# Day 017 — VLANs part 2
 
 | Date | Time spent | Source | Work type |
 |---|---|---|---|
-| {{2026-12-12}} | 0 min | Jeremy's IT Lab, Free CCNA: Day 016 (VLANs part 1) and Day 16 Lab (VLANs part 1) — [playlist](https://www.youtube.com/playlist?list=PLxbwE86jKRgMpuZuLBivzlM8s2Dk5lXBQ) | **Guided** |
+| {{2026-12-13}} | 0 min | Jeremy's IT Lab, Free CCNA: Day 017 (VLANs part 2) and Day 17 Lab (VLANs part 2) — [playlist](https://www.youtube.com/playlist?list=PLxbwE86jKRgMpuZuLBivzlM8s2Dk5lXBQ) | **Guided** |
 
-**Goal:** Learn about how VLANs work
+**Goal:** Learn about how VLANs work, Router on a Stick
 
 ## What I did
 
-- [x] Guided: Followed the Day 16 lab instructions in Packet Tracer to assign subnets to the network.
+- [x] Guided: Followed the Day 17 lab instructions in Packet Tracer to set up Router-on-a-Stick on the router.
 
 ## Topology
 
-evidence/016-topology.drawio.png
+evidence/017-topology.drawio.png
 
 ## ✅ Lab Tasks
 
-> **Starting state:** In Lab 1, no device has any configuration, and the switches don't need any. Lab 2 uses the same topology, but its devices come already configured, with problems to find.
+> **Starting state:** In Lab 17, 7 PCs, 2 switches, and one router. PC interfaces have already been configured with their proper IP addresses and default gateways. 
 
 - [x] [**Part 1**]() - Configure IP Address and Netmasks
-- [x] [**Task 1a**](#task-1--configure-all-devices) — Configure the correct IP address/subnet mask on each PC.
-- [x] [**Task 1b**](#task-1--configure-all-devices) — Set the gateway address as the LAST USABLE address of the subnet.
+- [x] [**Task 1**](#task-1--configure-all-devices) — Configure the switch interfaces connected to PCs as access ports in the correct VLAN.
 
 - [x] [**Part 2**]() - Configure connections
-- [x] [**Task 2a**](#task-1--configure-all-devices) — Make three connections between R1 and SW1.
-- [x] [**Task 2b**](#task-1--configure-all-devices) — Configure one interface on R1 for each VLAN.
-- [x] [**Task 2c**](#task-1--configure-all-devices) — Make sure the IP addresses are the gateway address you configured on the PCs.
+- [x] [**Task 2a**](#task-1--configure-all-devices) — Configure the connection between SW1 and SW2 as a trunk, allowing only the necessary VLANs.
+- [x] [**Task 2b**](#task-1--configure-all-devices) — Configure an unused VLAN as the native VLAN. (Make sure all necessary VLANs exist on each switch)
 
 - [x] [**Part 3**]() - Configure VLANs
-- [x] [**Task 3a**](#task-1--configure-all-devices) — Configure SW1's interfaces in the proper VLANs. (Remember the interfaces that connect to R1!)
-- [x] [**Task 3b**](#task-1--configure-all-devices) — Name the VLANs. (Engeering, HR, Sales)
+- [x] [**Task 3a**](#task-1--configure-all-devices) — Configure the connection between SW2 and R1 using 'router on a stick'.
+- [x] [**Task 3b**](#task-1--configure-all-devices) — Assign the last usable address of each subnet to R1's subinterfaces.
 
 - **Tests**
 - [x] [**Part 4**]() - Check work
-- [x] [**Task 4a**](#task-1--configure-all-devices) — Ping between the PCs to check connectivity.
-- [x] [**Task 4b**](#task-1--configure-all-devices) — Send a broadcast ping from a PC (ping the subnet broadcast address), and see which PCs devices receive the broadcast. (use Packet Tracer's 'Simulation Mode')
+- [x] [**Task 4a**](#task-1--configure-all-devices) — Test connectivity by pinging between PCs.  All PCs should be able to reach each other.
 
 ## Part 1 - Configure IP Address and Netmasks
-### Task 1a
+### Task 1
 
-> Configure the correct IP address/subnet mask on each PC.
+> **SW1 CLI Interface Configuration**
+
+```
+SW1>en
+SW1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+SW1(config)#int range f0/1 - 4
+SW1(config-if-range)#switchport mode access
+SW1(config-if-range)#
+```
+
+> **SW2 CLI Interface Configuration**
+
+```
+SW2>en
+SW2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+SW2(config)#int range f0/1 - 3
+SW2(config-if-range)#switchport mode access
+SW2(config-if-range)#
+```
+
+### Task 1b
+
+> Set the gateway address as the LAST USABLE address of the subnet.
+
 
 | Host | Address | Mask | Default Gateway | VLAN |
 |---|---|---|
@@ -49,9 +71,6 @@ evidence/016-topology.drawio.png
 | PC4 | 10.0.0.66 | 255.255.255.192 | 10.0.0.126 | VLAN20 |
 | PC5 | 10.0.0.129 | 255.255.255.192 | 10.0.0.190 | VLAN30 |
 | PC6 | 10.0.0.130 | 255.255.255.192 | 10.0.0.190 | VLAN30 |
-### Task 1b
-
-> Set the gateway address as the LAST USABLE address of the subnet.
 
 | Host | Default Gateway | Subnet |
 |---|---|---|
@@ -65,31 +84,62 @@ evidence/016-topology.drawio.png
 ## Part 2 - Configure Connections
 ### Task 2a
 
-> Make three connections between R1 and SW1.
+> **SW1 CLI Trunk Configuration**
+```
+SW1(config)#int g0/1
+SW1(config-if)#switchport mode trunk
 
-evidence/016-topology.drawio.png
+SW1(config-if)#
+%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to up
+
+SW1(config-if)#switchport trunk allowed vlan 10,30
+```
+
+> **SW2 CLI Trunk Configuration**
+```
+SW2(config)#int g0/1
+SW2(config-if)#switchport mode trunk
+SW2(config-if)#switchport trunk allowed vlan 10,30
+```
+
 
 ### Task 2b
 
-> Configure one interface on R1 for each VLAN.
-
-Router 1
+> **SW1 CLI Native Trunk VLAN Configuration**
 ```
-R1>en
-R1#conf t
-Enter configuration commands, one per line.  End with CNTL/Z.
-R1(config)#int g0/0
-R1(config-if)#ip add 10.0.0.62 255.255.255.192
-R1(config-if)#no shutdown
+SW1(config-if)#switchport trunk native vlan 999
+SW1(config-if)#exit
 
-R1(config-if)#int g0/1
-R1(config-if)#ip add 10.0.0.126 255.255.255.192
-R1(config-if)#no shut
-
-R1(config-if)#int g0/2
-R1(config-if)#ip add 10.0.0.190 255.255.255.192
-R1(config-if)#no shut
+SW1(config)#vlan 10
+SW1(config-vlan)#exit
+SW1(config)#vlan 20
+SW1(config-vlan)#exit
+SW1(config)#vlan 30
+SW1(config-vlan)#exit
+SW1(config)#
 ```
+
+> **SW2 CLI Native Trunk VLAN Configuration**
+```
+SW2(config-if)#switchport trunk native vlan 999
+SW2(config-if)#exit
+
+SW2(config)#vlan 10
+SW2(config-vlan)#exit
+SW2(config)#vlan 20
+SW2(config-vlan)#exit
+SW2(config)#vlan 30
+SW2(config-vlan)#
+SW2(config-vlan)#exit
+```
+
+evidence/SW1_trunk.png
+evidence/SW1_vlans.png
+evidence/SW2_trunk.png
+evidence/SW2_vlans.png
+
 
 Router 1
 | Interface | Address | Mask |
@@ -109,28 +159,19 @@ Review task 1b
 
 > Configure SW1's interfaces in the proper VLANs.
 
-SW1
+R1
 ```
-SW1>en
-SW1#conf t
+R1>en
+R1#conf t
 Enter configuration commands, one per line.  End with CNTL/Z.
-SW1(config)#int g0/1
-SW1(config-if)#switchport access vlan 10
-% Access VLAN does not exist. Creating vlan 10
-SW1(config-if)#int range F3/1, F4/1
-SW1(config-if-range)#switchport access vlan 10
+R1(config)#int g0/0
+R1(config-if)#no shutdown
 
-SW1(config-if-range)#int g1/1
-SW1(config-if)#switchport access vlan 20
-% Access VLAN does not exist. Creating vlan 20
-SW1(config-if)#int range F5/1, F6/1
-SW1(config-if-range)#switchport access vlan 20
+R1(config-if)#
+%LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to up
 
-SW1(config-if-range)#int g2/1
-SW1(config-if)#switchport access vlan 30
-% Access VLAN does not exist. Creating vlan 30
-SW1(config-if)#int range F7/1, F8/1
-SW1(config-if-range)#switchport access vlan 30
+%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0, changed state to up
+
 ```
 ### Task 3b
 
