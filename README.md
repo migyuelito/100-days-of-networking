@@ -16,7 +16,7 @@
 I work in IT helpdesk and I'm moving into network and network security engineering. This repo is 100 days of hands-on practice: I refresh CCNA skills by rebuilding and breaking guided labs, design my own scenarios, and finish with a campus network built in stages and tested against failures. Every result links to the evidence behind it.
 
 > [!NOTE]
-> **Progress:** Day 16 of 100 · Phase 1 · Last updated 2026-12-12
+> **Progress:** Day 17 of 100 · Phase 1 · Last updated 2026-12-13
 
 ## 👀 For Reviewers
 
@@ -95,6 +95,7 @@ Pacing, scenario ideas, and the campus test plan: [docs/roadmap.md](docs/roadmap
 | [**014**](days/day-014/README.md) | 2026-12-11 | Subnetting, part 2 | Jeremy's IT Lab<br>Day 14 (no lab) | 📖 **Lecture** | — |
 | [**015**](days/day-015/README.md) | 2026-12-11 | Subnetting, VLSM | Jeremy's IT Lab<br>Day 15 + lab | 📘 **Guided** | 📁 [Files](days/day-015/evidence/) |
 | [**016**](days/day-016/README.md) | 2026-12-12 | VLANs, part 1 | Jeremy's IT Lab<br>Day 16 + lab | 📘 **Guided** | 📁 [Files](days/day-016/evidence/) |
+| [**017**](days/day-017/README.md) | 2026-12-13 | VLANs, part 2 | Jeremy's IT Lab<br>Day 17 + lab | 📘 **Guided** | 📁 [Files](days/day-017/evidence/) |
 
 ## 🧠 Skills Map
 

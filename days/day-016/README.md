@@ -208,7 +208,7 @@ First VLAN lab: three departments on one switch, kept apart by VLANs and joined 
 
 <div align="center">
 
-⬅️ **Previous:** [Day 015 · Subnetting, Part 3 (VLSM)](https://github.com/migyuelito/100-days-of-networking/blob/main/days/day-015/README.md) &nbsp;&nbsp;•&nbsp;&nbsp; **Next:** Day 017 · VLANs, Part 2 ➡️
+⬅️ **Previous:** [Day 015 · Subnetting, Part 3 (VLSM)](https://github.com/migyuelito/100-days-of-networking/blob/main/days/day-015/README.md) &nbsp;&nbsp;•&nbsp;&nbsp; **Next:** [Day 017 · VLANs, Part 2](https://github.com/migyuelito/100-days-of-networking/blob/main/days/day-017/README.md) ➡️
 
 **[⬆ Back to top](#readme-top)**
 
