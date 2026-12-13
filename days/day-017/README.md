@@ -191,22 +191,6 @@ R1(config-subif)#exit
 
 evidence/ping_tests.png
 
-### Task 4b
-
->  Send a broadcast ping from a PC
-
-**VLAN 10 Broadcast Ping**
-
-evidence/VLAN10_broadcast.gif
-
-**VLAN 20 Broadcast Ping**
-
-evidence/VLAN20_broadcast.gif
-
-**VLAN 30 Broadcast Ping**
-
-evidence/VLAN30_broadcast.gif
-
 ## Evidence
 
 
@@ -227,8 +211,8 @@ Within the screenshot when I pinged to PC3 I checked the simulation for the pack
 
 ## Synopsis
 
-Day 16 of Jeremy's IT Lab labs.
+Day 17 of Jeremy's IT Lab labs.
 
-The lab was a true test to my knowledge when it came to configuring the interfaces after a bit of a break. Jeremy's demonstration did a bit more with IP address conservation, but I like to think to have room for expansion, but his method was better in terms of general knowledge of subnet configuration.
+As I do these labs a bit at a slower pace to help with general memorization and to get a better idea of network layouts.
 
 **Next:** Day 016 · VLANS, Part 2 · **Previous:** Day 014 · Subnetting, Part 2
