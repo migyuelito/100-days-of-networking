@@ -89,6 +89,11 @@ SW1(config-if)#switchport trunk allowed vlan 10,30
 SW2(config)#int g0/1
 SW2(config-if)#switchport mode trunk
 SW2(config-if)#switchport trunk allowed vlan 10,30
+
+SW2(config)#int g0/2
+SW2(config-if)#switchport mode trunk
+
+SW2(config-if)#switchport trunk allowed vlan 10,20,30
 ```
 
 
@@ -131,8 +136,6 @@ evidence/SW2_vlans.png
 ### Task 3a
 
 > **R1 CLI RoaS Configuration**
-
-R1
 ```
 R1>en
 R1#conf t
@@ -180,23 +183,6 @@ R1(config-subif)#encapsulation dot1q 30
 R1(config-subif)#ip add 10.0.0.190 255.255.255.192
 R1(config-subif)#exit
 ```
-### Task 3b
-
-> Name the VLANs.
-
-SW1
-```
-SW1(config)#vlan 10
-SW1(config-vlan)#name Engineering
-
-SW1(config)#vlan 20
-SW1(config-vlan)#name HR
-
-SW1(config)#vlan 30
-SW1(config-vlan)#name Sales
-```
-
-## Tests
 
 ## Part 4 - Check Work
 ### Task 4a
