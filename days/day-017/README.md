@@ -44,7 +44,12 @@ SW1#conf t
 Enter configuration commands, one per line.  End with CNTL/Z.
 SW1(config)#int range f0/1 - 4
 SW1(config-if-range)#switchport mode access
-SW1(config-if-range)#
+SW1(config-if-range)#exit
+                                            + Accidentally skipped the VLAN assignment, so created the VLAN on the switch first then assigned them to the interfaces
+SW1(config)#int range f0/1 - 2
+SW1(config-if-range)#switchport access vlan 10
+SW1(config-if-range)#int range f0/3 - 4
+SW1(config-if-range)#switchport access vlan 30
 ```
 
 > **SW2 CLI Interface Configuration**
@@ -55,31 +60,13 @@ SW2#conf t
 Enter configuration commands, one per line.  End with CNTL/Z.
 SW2(config)#int range f0/1 - 3
 SW2(config-if-range)#switchport mode access
-SW2(config-if-range)#
+SW2(config-if-range)#exit
+                                            + Accidentally skipped the VLAN assignment, so created the VLAN on the switch first then assigned them to the interfaces
+SW2(config)#int f0/1
+SW2(config-if)#switchport access vlan 20
+SW2(config-if)#int range f0/2 - 3
+SW2(config-if-range)#switchport access vlan 10
 ```
-
-### Task 1b
-
-> Set the gateway address as the LAST USABLE address of the subnet.
-
-
-| Host | Address | Mask | Default Gateway | VLAN |
-|---|---|---|
-| PC1 | 10.0.0.1 | 255.255.255.192 | 10.0.0.62| VLAN10 |
-| PC2 | 10.0.0.2 | 255.255.255.192 | 10.0.0.62 | VLAN10 |
-| PC3 | 10.0.0.65 | 255.255.255.192 | 10.0.0.126 | VLAN20 |
-| PC4 | 10.0.0.66 | 255.255.255.192 | 10.0.0.126 | VLAN20 |
-| PC5 | 10.0.0.129 | 255.255.255.192 | 10.0.0.190 | VLAN30 |
-| PC6 | 10.0.0.130 | 255.255.255.192 | 10.0.0.190 | VLAN30 |
-
-| Host | Default Gateway | Subnet |
-|---|---|---|
-| PC1 | 10.0.0.62| 10.0.0.0/26 |
-| PC2 | 10.0.0.62 | 10.0.0.0/26 |
-| PC3 | 10.0.0.126 | 10.0.0.64/26 |
-| PC4 | 10.0.0.126 | 10.0.0.64/26 |
-| PC5 | 10.0.0.190 | 10.0.0.128/26 |
-| PC6 | 10.0.0.190 | 10.0.0.128/26 |
 
 ## Part 2 - Configure Connections
 ### Task 2a
@@ -140,24 +127,10 @@ evidence/SW1_vlans.png
 evidence/SW2_trunk.png
 evidence/SW2_vlans.png
 
-
-Router 1
-| Interface | Address | Mask |
-|---|---|---|
-| G0/0 | 10.0.0.62 | 255.255.255.192 |
-| G0/1 | 10.0.0.126 | 255.255.255.192 |
-| G0/2 | 10.0.0.190 | 255.255.255.192 |
-
-### Task 2c
-
-> Make sure the IP addresses are the gateway address you configured on the PCs.
-
-Review task 1b
-
 ## Part 3 - Configure VLANs
 ### Task 3a
 
-> Configure SW1's interfaces in the proper VLANs.
+> **R1 CLI RoaS Configuration**
 
 R1
 ```
@@ -171,7 +144,41 @@ R1(config-if)#
 %LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to up
 
 %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0, changed state to up
+R1(config-if)#int g0/0.10
+R1(config-subif)#
+%LINK-3-UPDOWN: Interface GigabitEthernet0/0.10, changed state to down
 
+%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0.10, changed state to up
+
+R1(config-subif)#ip add 10.0.0.62 255.255.255.192
+
+% Configuring IP routing on a LAN subinterface is only allowed if that
+subinterface is already configured as part of an IEEE 802.10, IEEE 802.1Q,
+or ISL vLAN.
+
+R1(config-subif)#encapsulation dot1q 10
+R1(config-subif)#ip add 10.0.0.62 255.255.255.192
+R1(config-subif)#exit
+
+R1(config)#int g0/0.20
+R1(config-subif)#
+%LINK-3-UPDOWN: Interface GigabitEthernet0/0.20, changed state to down
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0.20, changed state to up
+
+R1(config-subif)#encapsulation dot1q 20
+R1(config-subif)#ip add 10.0.0.126 255.255.255.192
+R1(config-subif)#exit
+
+R1(config)#int g0/0.30
+R1(config-subif)#
+%LINK-3-UPDOWN: Interface GigabitEthernet0/0.30, changed state to down
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0.30, changed state to up
+
+R1(config-subif)#encapsulation dot1q 30
+R1(config-subif)#ip add 10.0.0.190 255.255.255.192
+R1(config-subif)#exit
 ```
 ### Task 3b
 
