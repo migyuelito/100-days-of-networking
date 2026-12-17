@@ -178,7 +178,7 @@ PC4 reached 1.1.1.1: 3 of 4 on the first ping, then 4 of 4. **TTL=253** means tw
 
 <div align="center">
 
-⬅️ **Previous:** [Day 017 · VLANs, Part 2](https://github.com/migyuelito/100-days-of-networking/blob/main/days/day-017/README.md) &nbsp;&nbsp;•&nbsp;&nbsp; **Next:** Day 019 · Spanning Tree Protocol, Part 1 ➡️
+⬅️ **Previous:** [Day 017 · VLANs, Part 2](https://github.com/migyuelito/100-days-of-networking/blob/main/days/day-017/README.md) &nbsp;&nbsp;•&nbsp;&nbsp; **Next:** [Day 019 · Spanning Tree Protocol, Part 1](https://github.com/migyuelito/100-days-of-networking/blob/main/days/day-019/README.md) ➡️
 
 **[⬆ Back to top](#readme-top)**
 
