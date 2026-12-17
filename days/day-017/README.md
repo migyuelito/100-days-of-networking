@@ -193,7 +193,7 @@ I'm doing these labs at a slower pace to help with memorization and to get a bet
 
 <div align="center">
 
-⬅️ **Previous:** [Day 016 · VLANs, Part 1](https://github.com/migyuelito/100-days-of-networking/blob/main/days/day-016/README.md) &nbsp;&nbsp;•&nbsp;&nbsp; **Next:** Day 018 · VLANs, Part 3 ➡️
+⬅️ **Previous:** [Day 016 · VLANs, Part 1](https://github.com/migyuelito/100-days-of-networking/blob/main/days/day-016/README.md) &nbsp;&nbsp;•&nbsp;&nbsp; **Next:** [Day 018 · VLANs, Part 3](https://github.com/migyuelito/100-days-of-networking/blob/main/days/day-018/README.md) ➡️
 
 **[⬆ Back to top](#readme-top)**
 
