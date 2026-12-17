@@ -97,7 +97,7 @@ Pacing, scenario ideas, and the campus test plan: [docs/roadmap.md](docs/roadmap
 | [**016**](days/day-016/README.md) | 2026-12-12 | VLANs, part 1 | Jeremy's IT Lab<br>Day 16 + lab | 📘 **Guided** | 📁 [Files](days/day-016/evidence/) |
 | [**017**](days/day-017/README.md) | 2026-12-13 | VLANs, part 2 | Jeremy's IT Lab<br>Day 17 + lab | 📘 **Guided** | 📁 [Files](days/day-017/evidence/) |
 | [**018**](days/day-018/README.md) | 2026-12-14 | VLANs, part 3 | Jeremy's IT Lab<br>Day 18 + lab | 📘 **Guided** | 📁 [Files](days/day-018/evidence/) |
-| [**019**](days/day-019/README.md) | 2026-12-16 | Spanning Tree, part 1 | Jeremy's IT Lab<br>Day 19 (lab skipped) | 📖 **Lecture** | — |
+| [**019**](days/day-019/README.md) | 2026-12-16 | DTP and VTP | Jeremy's IT Lab<br>Day 19 (lab skipped) | 📖 **Lecture** | — |
 
 ## 🧠 Skills Map
 
